@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>image_edit_agent 控制台</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+      }
+      body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #0f172a;
+        color: #e5e7eb;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        overflow-y: auto; /* 整个页面可以通过滚轮滚动 */
+      }
+      header {
+        padding: 12px 20px;
+        border-bottom: 1px solid #1f2937;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .badge {
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: #1f2937;
+        font-size: 12px;
+        color: #9ca3af;
+      }
+      main {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        flex: 1;
+        min-height: 0; /* 避免子元素溢出导致布局问题 */
+      }
+      .sidebar {
+        border-right: 1px solid #1f2937;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .session-list {
+        flex: 1;
+        overflow-y: auto;
+      }
+      .session-item {
+        padding: 8px 10px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 13px;
+        color: #d1d5db;
+      }
+      .session-item.active {
+        background: #1f2937;
+        color: #f9fafb;
+      }
+      .session-item small {
+        display: block;
+        font-size: 11px;
+        color: #6b7280;
+      }
+      .btn {
+        border-radius: 999px;
+        border: none;
+        padding: 6px 12px;
+        font-size: 13px;
+        cursor: pointer;
+        background: #4f46e5;
+        color: white;
+      }
+      .btn.secondary {
+        background: #111827;
+        border: 1px solid #374151;
+        color: #e5e7eb;
+      }
+      .content {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+      }
+      .stream {
+        flex: 1;
+        padding: 12px 16px;
+        overflow-y: auto;
+        font-size: 13px;
+      }
+      .thinking {
+        color: #9ca3af;
+        margin-bottom: 4px;
+      }
+      .event {
+        color: #e5e7eb;
+        margin-bottom: 4px;
+      }
+      .final {
+        margin-top: 8px;
+        padding: 8px;
+        border-radius: 8px;
+        background: #111827;
+      }
+      .images {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 6px;
+      }
+      .images img {
+        max-width: 200px;
+        border-radius: 6px;
+        border: 1px solid #374151;
+      }
+      .input-bar {
+        border-top: 1px solid #1f2937;
+        padding: 10px 14px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .input-bar textarea {
+        flex: 1;
+        resize: none;
+        border-radius: 10px;
+        border: 1px solid #374151;
+        background: #020617;
+        color: #e5e7eb;
+        padding: 8px 10px;
+        font-size: 13px;
+        min-height: 40px;
+        max-height: 90px;
+      }
+      .input-bar textarea:focus {
+        outline: none;
+        border-color: #4f46e5;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <strong>image_edit_agent 控制台</strong>
+        <span class="badge">多智能体 · 闭环生成</span>
+      </div>
+      <div>
+        <button id="new-session" class="btn secondary">新建会话</button>
+      </div>
+    </header>
+    <main>
+      <aside class="sidebar">
+        <div style="display: flex; justify-content: space-between; align-items: center">
+          <span style="font-size: 12px; color: #9ca3af">会话列表</span>
+        </div>
+        <div id="session-list" class="session-list"></div>
+      </aside>
+      <section class="content">
+        <div id="stream" class="stream"></div>
+        <div class="input-bar">
+          <textarea id="prompt" placeholder="输入你的图像需求，例如：左边一个红苹果，右边一个绿色梨，放在木桌上。"></textarea>
+          <button id="send" class="btn">发送</button>
+        </div>
+      </section>
+    </main>
+    <script src="main.js"></script>
+  </body>
+  </html>
+
